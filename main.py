@@ -9,12 +9,13 @@ import json
 
 def main(args):
     if len(args) < 1:
-        print("usage: python main.py [model_name]")
+        print("usage: python main.py [model_name] [dataset_name]")
         return 0
     weight_path = Path(f"models/{args[0]}.weights.h5")
     history_path = Path(f"histories/{args[0]}.history.json")
+    dataset_path = Path(f"datasets/{args[1]}.csv")
     data = prepare_dataset(
-        "datasets/creditcard.csv", target="Class",
+        str(dataset_path), target="Class",
         time_col="Time", time_mode="cyclic", time_period=86400,
         val_size=0.16, test_size=0.20,
         log_cols=["Amount"]
