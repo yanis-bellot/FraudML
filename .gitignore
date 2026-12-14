@@ -11,7 +11,7 @@ wheels/
 .env
 
 # Files
-/datasets/*
-/histories/*
-/models/*
-/plots/*
+datasets/*.csv
+histories/*.json
+models/*.h5
+plots/*.png
